@@ -1,8 +1,9 @@
 import type { CatalogLanguage, CatalogPage } from "../../models/catalog";
 import { skaupatConfig as config } from "./config";
 import { mapSKaupatProduct, record } from "./mapper";
+import { inspectDenial, type DenialDiagnostics } from "./diagnostics";
 
-export interface CatalogFailureDetails {
+export interface CatalogFailureDetails extends Partial<DenialDiagnostics> {
   reason: "NETWORK" | "HTTP_STATUS" | "REDIRECT" | "CONTENT_TYPE" | "INVALID_JSON" | "ENVELOPE" | "PRODUCTS" | "TIMEOUT" | "GRAPHQL" | "PERSISTED_QUERY" | "STORE" | "PAGINATION";
   upstreamStatus?: number;
   networkCode?: string;
@@ -44,15 +45,16 @@ export function createCatalogService(fetcher: typeof fetch = fetch) {
       const response = await fetcher(url, { method: "GET", headers: {
         Accept: "application/graphql-response+json,application/json;q=0.9", "Accept-Language": input.language,
         "Content-Type": "application/json",
+        Origin: config.requestOrigin, "x-client-name": config.clientName, "x-client-version": config.clientVersion,
       }, cache: "no-store", redirect: "manual",
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout });
       const isJson = response.headers.get("content-type")?.includes("json");
+      if (response.status === 403)
+        throw new CatalogError("UPSTREAM_FORBIDDEN", 502, { reason: "HTTP_STATUS", upstreamStatus: 403, ...await inspectDenial(response) });
       // Rejected/HTML responses must release their streams instead of occupying pooled connections.
       if (!response.ok || !isJson) await response.body?.cancel().catch(() => undefined);
       if (response.status >= 300 && response.status < 400)
         throw new CatalogError("UPSTREAM", 502, { reason: "REDIRECT", upstreamStatus: response.status });
-      if (response.status === 403)
-        throw new CatalogError("UPSTREAM_FORBIDDEN", 502, { reason: "HTTP_STATUS", upstreamStatus: 403 });
       if (response.status === 429) throw new CatalogError("RATE_LIMIT", 429, { reason: "HTTP_STATUS", upstreamStatus: 429 });
       if (!response.ok) throw new CatalogError("UPSTREAM", 502, { reason: "HTTP_STATUS", upstreamStatus: response.status });
       if (!isJson)
@@ -75,7 +77,10 @@ export function createCatalogService(fetcher: typeof fetch = fetch) {
         || rows.length > input.limit || (rows.length > 0 && input.offset + rows.length > (total as number)))
         throw new CatalogError("FORMAT", 502, { reason: "PAGINATION" });
       const products = rows.map(row => mapSKaupatProduct(record(row).product, input.storeId, input.language)).filter(p => p !== null);
-      if (rows.some(row => typeof record(record(row).product).id !== "string"))
+      if (rows.some(row => {
+        const id = record(record(row).product).id;
+        return typeof id !== "string" || !id.trim();
+      }))
         throw new CatalogError("FORMAT", 502, { reason: "PRODUCTS" });
       const page: CatalogPage = { products, offset: input.offset, limit: input.limit, total: total as number,
         hasMore: rows.length > 0 && input.offset + rows.length < (total as number),

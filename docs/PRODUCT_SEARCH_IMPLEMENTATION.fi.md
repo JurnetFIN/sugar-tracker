@@ -1,3 +1,5 @@
+> Historiallinen raportti Vue-siirrosta ja aiemmasta K-Ruoka-integraatiosta. Nykyinen tuotehaku käyttää S-kauppoja; ajantasainen sopimus on [PRODUCT_DATA.md](PRODUCT_DATA.md) ja testitulokset [TESTING.md](TESTING.md).
+
 # Vue-käyttöliittymä ja K-Ruoka-tuotehaku
 
 ## Lopputulos ja hyväksynnän rajat

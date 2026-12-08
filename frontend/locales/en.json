@@ -57,7 +57,7 @@
     "failed": "Sign-in failed. Check the configuration and try again."
   },
   "errors": {
-    "UPSTREAM_FORBIDDEN": "K-Ruoka refused this server's search request. Product search is unavailable from this connection.",
+    "UPSTREAM_FORBIDDEN": "S-kaupat refused this server's search request. Product search is unavailable from this connection.",
     "UPSTREAM": "Product search did not respond. Check your connection and retry.",
     "TIMEOUT": "Product search timed out. Please retry.",
     "FORMAT": "The product data format has changed. The data cannot be displayed reliably.",
@@ -76,7 +76,8 @@
     "INVALID_JSON": "Check field values, units and dates.",
     "BODY_TOO_LARGE": "Check field values, units and dates.",
     "ACTIVITY_TYPE": "Check field values, units and dates.",
-    "METHOD_NOT_ALLOWED": "The request failed. Please try again shortly."
+    "METHOD_NOT_ALLOWED": "The request failed. Please try again shortly.",
+    "QUERY_UNAVAILABLE": "The S-kaupat search API has changed. The product search integration needs updating."
   },
   "catalog": {
     "title": "Product search",
@@ -99,9 +100,8 @@
     "unitUnknown": "Comparison unit not provided",
     "offer": "Offer",
     "offers": "Offers only",
-    "plussa": "Plussa offer",
     "conditional": "Conditional offer",
-    "conditions": "Check offer conditions with K-Ruoka.",
+    "conditions": "Check campaign conditions with S-kaupat. Conditions have not been verified by this service.",
     "discount": "{value}% discount",
     "validUntil": "Valid until {date}",
     "validityUnknown": "Validity unknown",
@@ -120,13 +120,11 @@
     "ean": "EAN",
     "id": "Product identifier",
     "imageMissing": "No image",
-    "component": "Upstream price component",
-    "componentNote": "Inclusion of price components has not been verified. No deposits or other components have been added to the displayed prices.",
     "previous": "Previous search page",
     "next": "Next search page",
     "range": "Search page {page}",
     "updated": "Fetched {date}",
-    "providerNote": "Source: undocumented K-Ruoka API. Data and API availability may change.",
+    "providerNote": "Source: undocumented S-kaupat API. Data and API availability may change.",
     "compare": "Compare",
     "selected": "{count} products selected",
     "compareLimit": "Select up to four products.",
@@ -134,7 +132,11 @@
     "comparisonHint": "Prices are store-specific. Unit prices with different units are not directly comparable.",
     "storeReturned": "Product store: {store}",
     "pageChanged": "Changing the store or search term clears the comparison.",
-    "type": "Offer type"
+    "type": "Offer type",
+    "deposit": "Deposit reported by the API",
+    "depositNote": "Prices are shown as returned by the API. No deposit is added. Comparison prices use the unit supplied by the API.",
+    "approximatePrice": "Approximate price",
+    "total": "{count} results in total"
   },
   "diary": {
     "demo": "The existing diary catalogue contains fictional nutrition examples. It is separate from live product search.",
@@ -230,7 +232,7 @@
   "privacy": {
     "title": "Privacy and data limitations",
     "purpose": "This application is for searching, viewing and comparing products and prices. It is not an online shop, commercial service, public authority service or healthcare service.",
-    "product": "Product searches are sent through the server to K-Ruoka. The search term, language and store identifier are sent to the data provider. Product prices are cached in server memory for up to one minute. Prices and availability are store-specific.",
+    "product": "Product searches are sent through the server to S-kaupat. The search term, language and store identifier are sent to the data provider. Product data is cached in server memory for up to one minute. Product search does not require signing in.",
     "personal": "The optional diary uses Google sign-in and the operator's PostgreSQL database. Weight is optional. The app contains no advertising or analytics tracking.",
     "local": "Language preference is saved in browser localStorage. Sign-in uses a session cookie. Product images are loaded from the provider's image service.",
     "limits": "Completeness of the undocumented API, inclusion of price components and stock freshness cannot be guaranteed. Missing data is not estimated. The existing diary example catalogue is fictional.",

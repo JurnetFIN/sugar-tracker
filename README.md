@@ -4,7 +4,7 @@ Vue 3 / PrimeVue 4 application for searching and comparing products and store-sp
 
 Next.js remains the HTTP/API and NextAuth server. PostgreSQL repositories, historical snapshots and calculation functions are reused. The application is not an online shop or an official Kela service.
 
-**Verification and limitations:** see [actual results](docs/TESTING.md) and the [Finnish implementation report](docs/PRODUCT_SEARCH_IMPLEMENTATION.fi.md). Live K-Ruoka JSON, offer codes, deposit inclusion and stock semantics could not be verified from this restricted network environment. No synthetic data is substituted into live product search.
+**Verification and limitations:** see [actual results](docs/TESTING.md) and the [Finnish implementation report](docs/PRODUCT_SEARCH_IMPLEMENTATION.fi.md). S-kaupat product mapping uses the real response supplied by the user. Independent live requests are blocked by DNS in the execution environment. Campaign conditions and stock semantics are not yet verified. No synthetic data is substituted into live product search.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Open http://localhost:3000. Product search is public and does not require a diary account or database connection. It requires server-side network access to www.k-ruoka.fi. Set KRUOKA_STORE_ID in .env to change the initial store; the current store identifier can also be edited in the search form.
+Open http://localhost:3000. Product search is public and does not require a diary account or database connection. It requires server-side network access to api.s-kaupat.fi. Set SKAUPAT_STORE_ID in .env to change the initial store; the current store identifier can also be edited in the search form.
 
 The Vue build is generated in public/client. The development script builds and watches Vue files, then starts Next.js. Reload the browser after UI changes; this deliberately small integration does not provide Vue HMR. Do not run production builds and development servers against the same .next directory concurrently.
 
@@ -33,7 +33,7 @@ Google's redirect URI must exactly match your origin, for example http://localho
 
 PGlite remains an optional development-only database (DATABASE_MODE=pglite, PGLITE_PATH=.local/dev-db). It is rejected in production and on Vercel. A local test login at /dev-login is available only when the existing non-production E2E_AUTH/E2E_SECRET guards permit it. Use disposable data. The optional db:seed command creates only a fictional test account.
 
-**The legacy diary nutrition catalogue remains fictional.** It is isolated under backend/fixtures and clearly labelled. It is not connected to live K-Ruoka products and must not be used as real nutritional information. Existing diary records retain their saved snapshots; no schema migration or record deletion was introduced.
+**The legacy diary nutrition catalogue remains fictional.** It is isolated under backend/fixtures and clearly labelled. It is not connected to live S-kaupat products and must not be used as real nutritional information. Existing diary records retain their saved snapshots; no schema migration or record deletion was introduced.
 
 ## Check and build
 
@@ -57,7 +57,7 @@ The SFC checker validates compiler output and TypeScript scripts; it does not pr
 | frontend/ | Vue views, components, composables, locales and browser services |
 | themes/ | Shared design tokens, PrimeVue 4 preset and layout CSS |
 | backend/ | Authentication, validation, SQL, calculations and product adapters |
-| tests/ | Unit/integration/E2E tests; explicitly synthetic contract fixtures |
+| tests/ | Unit/integration/E2E tests; captured product fields and explicitly synthetic test cases |
 | scripts/ | Build/check helpers, migrations and optional development seed |
 
 - [Architecture](docs/ARCHITECTURE.md)

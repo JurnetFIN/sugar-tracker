@@ -57,7 +57,7 @@
     "failed": "Kirjautuminen epäonnistui. Tarkista asetukset ja yritä uudelleen."
   },
   "errors": {
-    "UPSTREAM_FORBIDDEN": "K-Ruoka ei salli tämän palvelimen hakupyyntöä. Tuotehaku ei ole tällä yhteydellä käytettävissä.",
+    "UPSTREAM_FORBIDDEN": "S-kaupat ei salli tämän palvelimen hakupyyntöä. Tuotehaku ei ole tällä yhteydellä käytettävissä.",
     "UPSTREAM": "Tuotehaku ei vastannut. Tarkista yhteys ja yritä uudelleen.",
     "TIMEOUT": "Tuotehaku aikakatkaistiin. Yritä uudelleen.",
     "FORMAT": "Tuotetietojen rakenne on muuttunut. Tietoja ei voida näyttää luotettavasti.",
@@ -76,7 +76,8 @@
     "INVALID_JSON": "Tarkista kenttien arvot, yksiköt ja päivämäärät.",
     "BODY_TOO_LARGE": "Tarkista kenttien arvot, yksiköt ja päivämäärät.",
     "ACTIVITY_TYPE": "Tarkista kenttien arvot, yksiköt ja päivämäärät.",
-    "METHOD_NOT_ALLOWED": "Pyyntö epäonnistui. Yritä hetken kuluttua uudelleen."
+    "METHOD_NOT_ALLOWED": "Pyyntö epäonnistui. Yritä hetken kuluttua uudelleen.",
+    "QUERY_UNAVAILABLE": "S-kauppojen hakurajapinta on muuttunut. Tuotehaku on päivitettävä."
   },
   "catalog": {
     "title": "Tuotehaku",
@@ -99,9 +100,8 @@
     "unitUnknown": "Vertailuyksikköä ei ilmoitettu",
     "offer": "Tarjous",
     "offers": "Vain tarjoukset",
-    "plussa": "Plussa-tarjous",
     "conditional": "Ehdollinen tarjous",
-    "conditions": "Tarkista tarjouksen ehdot K-Ruoasta.",
+    "conditions": "Tarkista kampanjan ehdot S-kaupoista. Ehtoja ei ole vahvistettu tässä palvelussa.",
     "discount": "Alennus {value} %",
     "validUntil": "Voimassa {date} asti",
     "validityUnknown": "Voimassaolo ei tiedossa",
@@ -120,13 +120,11 @@
     "ean": "EAN",
     "id": "Tuotetunniste",
     "imageMissing": "Ei kuvaa",
-    "component": "Rajapinnan hintakomponentti",
-    "componentNote": "Hintakomponentin sisältyminen hintaan ei ole varmistettu. Hintoihin ei ole lisätty pantteja tai muita komponentteja.",
     "previous": "Edellinen hakusivu",
     "next": "Seuraava hakusivu",
     "range": "Hakusivu {page}",
     "updated": "Haettu {date}",
-    "providerNote": "Lähde: K-Ruoan dokumentoimaton rajapinta. Tiedot ja rajapinnan saatavuus voivat muuttua.",
+    "providerNote": "Lähde: S-kauppojen dokumentoimaton rajapinta. Tiedot ja rajapinnan saatavuus voivat muuttua.",
     "compare": "Vertaa",
     "selected": "Vertailussa {count} tuotetta",
     "compareLimit": "Valitse enintään neljä tuotetta.",
@@ -134,7 +132,11 @@
     "comparisonHint": "Hinnat ovat kauppakohtaisia. Eri yksiköillä ilmoitetut yksikköhinnat eivät ole suoraan vertailukelpoisia.",
     "storeReturned": "Tuotteen kauppa: {store}",
     "pageChanged": "Kaupan tai hakusanan vaihto tyhjentää vertailun.",
-    "type": "Tarjoustyyppi"
+    "type": "Tarjoustyyppi",
+    "deposit": "Rajapinnan ilmoittama pantti",
+    "depositNote": "Hinnat esitetään sellaisinaan rajapinnasta. Panttia ei lisätä hintoihin. Vertailuhinta esitetään rajapinnan antamalla yksiköllä.",
+    "approximatePrice": "Arvioitu hinta",
+    "total": "Yhteensä {count} hakutulosta"
   },
   "diary": {
     "demo": "Päiväkirjan vanha esimerkkiluettelo sisältää kuvitteellisia ravintoarvoja. Sitä ei yhdistetä oikean tuotehaun tietoihin.",
@@ -230,7 +232,7 @@
   "privacy": {
     "title": "Tietosuoja ja tietojen rajat",
     "purpose": "Sovellus on tuotteiden ja hintojen hakemiseen, tarkasteluun ja vertailuun. Se ei ole verkkokauppa, kaupallinen palvelu, viranomaispalvelu eikä terveydenhuollon palvelu.",
-    "product": "Tuotehaku välitetään palvelimen kautta K-Ruoan rajapintaan. Hakusana, kieli ja kaupan tunniste lähetetään tietojen toimittajalle. Tuotehintojen välimuisti säilyy palvelimen muistissa enintään minuutin. Hinnat ja saatavuus ovat kauppakohtaisia.",
+    "product": "Tuotehaut välitetään palvelimen kautta S-kauppoihin. Hakusana, kieli ja kaupan tunniste lähetetään tietojen tarjoajalle. Tuotetietoja säilytetään palvelimen muistivälimuistissa enintään minuutin ajan. Tuotehaku ei edellytä kirjautumista.",
     "personal": "Vapaaehtoinen päiväkirja liittyy Google-kirjautumiseen ja tallennetaan ylläpitäjän PostgreSQL-tietokantaan. Paino on vapaaehtoinen. Sovelluksessa ei ole mainos- tai analytiikkaseurantaa.",
     "local": "Kielivalinta tallennetaan selaimen localStorageen. Kirjautumiseen käytetään istuntoevästettä. Tuotekuvat ladataan tietojen toimittajan kuvapalvelusta.",
     "limits": "Dokumentoimattoman rajapinnan täydellisyyttä, hintakomponenttien sisältymistä tai saatavuuden ajantasaisuutta ei voida taata. Tuntemattomia tietoja ei arvioida. Päiväkirjan vanha esimerkkiaineisto on kuvitteellista.",

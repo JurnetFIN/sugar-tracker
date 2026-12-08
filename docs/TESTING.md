@@ -1,6 +1,24 @@
 # Actual verification results
 
-## Latest follow-up: upstream POST and Vercel configuration
+## Latest follow-up: S-kaupat CloudFront 403 header fix
+
+- The user ran the controlled local Node comparison. `application` and `supplied-url` received HTTP 403 / HTML / CloudFront error signatures. `supplied-headers` and `supplied-request` both returned **22 mapped products, total 22**. The production adapter now sends the exact public Origin/client header set from that successful comparison. No query-body or parser change was needed.
+- Config centralizes Origin, client name and the observed client version. `SKAUPAT_CLIENT_VERSION` provides an optional override; current defaults require no environment change. The diagnostic's optional comparison now removes header groups from the corrected application request to help isolate future regressions.
+- Added bounded, sanitized 403 response classification and a regression assertion for the successful header set. `npm test`: **107 tests / 8 files passed**. `npm run lint`: passed. `npm run typecheck`: passed, including all 11 SFCs.
+- This follow-up changed the server adapter and CLI only. The agent's direct comparison run failed DNS (`ENOTFOUND`); the live positive evidence above is the user's supplied command output. No new browser run, full production build, Vercel deployment or production HTTP endpoint test is claimed for this header fix. Prior UI/build results and limitations follow below.
+
+## Earlier follow-up: replacement with S-kaupat
+
+- Replaced the K-Ruoka adapter with the exact S-kaupat persisted GraphQL operation supplied by the user. Mapping uses representative fields captured from their real `kola` response; overrides and pagination wrappers remain test-only.
+- `npm test`: **106 tests in 8 files passed**. Covers request encoding, GET/language, store/locale/page cache separation, total-based pagination, GraphQL HTTP-200 errors, expired persisted operations, malformed/store-mismatched responses, timeout/cancellation, conservative prices/deposits, and unknown availability.
+- `npm run lint`: passed. `npm run typecheck`: passed, including TypeScript and compilation/checking of all 11 SFCs. The earlier missing generated Next types no longer blocked this run. An SFC diagnostic for the new optional total was corrected before the successful run.
+- `npm run build:ui`: passed. A complete `npm run build` was attempted in an isolated source copy so the existing development server's `.next` was not disturbed. Vue compilation passed; Next failed with Windows `EPERM` while creating `.next/types/app/privacy`. A successful full production build is **not** claimed for this provider replacement.
+- Focused system-Chrome browser verification used the actual built Vue modules, product service and mapper, with provider HTTP responses intercepted from the captured fixture plus explicit test variations. It checked the default store, EUR 4.99 price / EUR 0.80 deposit / EUR 1.40 per litre without double counting, unknown stock, missing price/image, live language switch without navigation and persistence after reload, comparison, pagination, empty results, HTTP denial and persisted-query failure.
+- Browser widths **360, 390, 768 and 1440 px** passed overflow checks. Desktop/mobile screenshots were inspected. No uncaught application errors or unexpected console errors remained; intentional image 404/provider 502 cases produced expected browser resource errors.
+- This intercepted browser check does not establish real Next HTTP routing, live image CDN rendering, provider English coverage or S-kaupat server-to-server connectivity. `npm run diagnose:skaupat` was executed and failed with `UPSTREAM`, `NETWORK`, `ENOTFOUND` because DNS is restricted here. The user supplied a real successful response; an independent live success is **not** claimed.
+- Updated deployment/environment instructions. No Vercel deployment, OAuth test or database migration was performed for this provider change.
+
+## Historical follow-up: K-Ruoka POST and Vercel configuration
 
 - Corrected K-Ruoka's upstream method to POST, preserving URL parameters and leaving the browser-facing API route as GET. A regression test checks the method and absence of an invented body.
 - Added redacted HTTP/network/format diagnostics, explicit fi/en 403 handling, and cancellation of rejected response bodies. Added `npm run diagnose:kruoka`.

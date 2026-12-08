@@ -9,7 +9,7 @@ The application UI is Vue 3 with Composition API, Vue I18n and PrimeVue 4. Next.
 | frontend/locales | fi/en UI messages and PrimeVue control localization. |
 | themes | Single source for application visual values; independent PrimeVue 4 preset and responsive layout CSS. |
 | app/api/catalog/products | Public validated same-origin proxy for product search. No diary database required. |
-| backend/integrations/kruoka | Fixed upstream configuration, cancellation/timeout/cache, conservative mapper. |
+| backend/integrations/skaupat | Fixed upstream configuration, cancellation/timeout/cache, conservative mapper. |
 | backend/models/catalog | Small normalized product model and offer/locale rules, reusable by future chain adapters. |
 | Existing diary services | Authenticated ownership-scoped SQL operations, strict Zod bodies, origin checks and historical snapshots. |
 
@@ -19,8 +19,8 @@ The custom SFC build adapter uses the official Vue compiler with inline template
 
 The provider cache is process-local, bounded to 100 query keys with a 60 s lifetime. Keys include store, query, language, limit and offset. Aborted requests do not overwrite newer client state; HTTP timeout actually aborts fetch. No external cache service or provider framework was added.
 
-The old fictional diary catalogue is separate from real product search. Historical nutrition snapshots, activity MET/weight snapshots, nullable subtotals, Monday-based weekly aggregation and optional weight retain their original semantics. K-Ruoka prices do not become diary nutrition. No database migration is needed for this change.
+The old fictional diary catalogue is separate from real product search. Historical nutrition snapshots, activity MET/weight snapshots, nullable subtotals, Monday-based weekly aggregation and optional weight retain their original semantics. S-kaupat prices do not become diary nutrition. No database migration is needed for this change.
 
 Authentication still uses NextAuth v4 Google OAuth and database sessions. The existing verified-email rule, TLS configuration, ownership filters, parameterized SQL, mutation origin validation and guarded non-production test login remain. The public product route is intentionally independent from personal diary authentication.
 
-Current constraints and technical debt are detailed in [the implementation report](PRODUCT_SEARCH_IMPLEMENTATION.fi.md). In particular, no live upstream response, CORS headers, production database connection or Google OAuth journey was verified during this change.
+Current constraints and technical debt are detailed in [the implementation report](PRODUCT_SEARCH_IMPLEMENTATION.fi.md). S-kaupat mapping is based on the real response and headers supplied by the user. Independent live access remains blocked by execution-environment DNS. Production database networking and Google OAuth remain unverified.

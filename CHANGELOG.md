@@ -1,5 +1,13 @@
 # Unreleased: Vue product search
 
+## S-kaupat provider replacement
+
+- Fixed CloudFront 403 by including the public Origin/client header set verified in the user's live comparison (22 mapped products). Added a configurable client version and safe denial diagnostics.
+- Replaced the blocked K-Ruoka adapter with the user-supplied S-kaupat persisted GraphQL GET operation.
+- Added captured-response mapping, total-based pagination, GraphQL error diagnostics and configurable S-kaupat store/hash.
+- Preserved returned prices and separate deposit information; no stock, nutrition, campaign conditions or translations are invented.
+- Updated both UI languages, privacy text, tests and deployment configuration guidance.
+
 - Migrated application views to Vue 3, Vue I18n fi/en and PrimeVue 4.
 - Added a centralized independent theme and responsive product rows/comparison.
 - Implemented cancellable, cached, paged K-Ruoka server integration and a normalized product model.

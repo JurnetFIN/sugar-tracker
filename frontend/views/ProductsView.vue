@@ -81,7 +81,7 @@ const validStore = computed(() => /^[A-Za-z0-9_-]{1,30}$/.test(storeId.value));
     <section v-if="loading" class="stack" role="status" :aria-label="t('common.loading')"><span>{{ t('common.loading') }}</span><Skeleton v-for="i in 4" :key="i" height="6rem" /></section>
     <p v-else-if="!page && !error" class="state">{{ t('catalog.initial') }}</p>
     <template v-else-if="page && !error">
-      <div class="row between"><p role="status">{{ t('catalog.results', { count: page?.products.length || 0 }) }}</p><small>{{ t('catalog.updated', { date: date(page?.fetchedAt, true) }) }}</small></div>
+      <div class="row between"><p role="status">{{ t('catalog.results', { count: page?.products.length || 0 }) }}<small v-if="page?.total !== undefined"> · {{ t('catalog.total', { count: page?.total }) }}</small></p><small>{{ t('catalog.updated', { date: date(page?.fetchedAt, true) }) }}</small></div>
       <p v-if="!page?.products.length" class="state">{{ t('catalog.empty') }}</p>
       <p v-else-if="!visibleProducts.length" class="state">{{ t('catalog.noFiltered') }}</p>
       <section v-else :aria-label="t('catalog.results', { count: visibleProducts.length })">

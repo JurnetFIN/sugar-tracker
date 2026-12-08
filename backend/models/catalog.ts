@@ -26,8 +26,6 @@ export interface CatalogProduct {
   offer: CatalogOffer | null;
   deposit: number | null;
   approximatePrice: boolean;
-  // Preserve components without asserting that they are deposits or adding them to prices.
-  priceComponent: string | null;
   availability: { online: boolean | null; store: boolean | null; description: string | null };
   storeId: string;
 }

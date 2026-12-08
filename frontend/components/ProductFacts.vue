@@ -16,9 +16,8 @@ const available = (value: boolean | null) => t(value === null ? "common.unknown"
     <div><dt>{{ t('catalog.store') }}</dt><dd>{{ product.storeId }}</dd></div>
     <div><dt>{{ t('catalog.storeStock') }}</dt><dd>{{ available(product.availability.store) }}</dd></div>
     <div><dt>{{ t('catalog.onlineStock') }}</dt><dd>{{ available(product.availability.online) }}</dd></div>
-    <div><dt>{{ t('catalog.component') }}</dt><dd>{{ product.priceComponent || t('common.unknown') }}</dd></div>
     <div v-if="product.offer?.type"><dt>{{ t('catalog.type') }}</dt><dd>{{ product.offer.type }}</dd></div>
   </dl>
-  <p class="hint">{{ t('catalog.componentNote') }}</p>
+  <p class="hint">{{ t('catalog.depositNote') }}</p>
   <p v-if="product.offer" class="hint">{{ t('catalog.conditions') }}</p>
 </template>

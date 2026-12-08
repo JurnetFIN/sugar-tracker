@@ -41,7 +41,7 @@ Set these in **Project Settings → Environment Variables** for **Production**:
 
 | Variable | Value |
 | --- | --- |
-| `KRUOKA_STORE_ID` | `N106` or the initial store you want |
+| `SKAUPAT_STORE_ID` | `513971200` or the initial store you want |
 | `NEXTAUTH_URL` | Your canonical URL, e.g. `https://sugar-tracker.vercel.app` |
 | `NEXTAUTH_SECRET` | A fresh random production secret; use the generation command below |
 | `DATABASE_MODE` | `postgres`, for diary features |
@@ -88,40 +88,29 @@ Select **Deploy**. After changing environment variables or adding the production
 Check:
 
 1. `/` renders, FI/EN switching works, and `/client/app.js` loads.
-2. `/api/catalog/products?q=kola&storeId=N106&language=fi&offset=0&limit=24` returns product data or an explicit provider error.
+2. `/api/catalog/products?q=kola&storeId=513971200&language=fi&offset=0&limit=24` returns product data or an explicit provider error.
 3. If diary features are configured, Google sign-in returns successfully, preferences save, and sign-out works.
 4. `/dev-login` and `/api/test-session` are unavailable on Vercel.
 
-## K-Ruoka 502/403: deployment is not an upstream access fix
+## S-kaupat product search
 
-The adapter's request method was corrected from GET to **POST**, as confirmed by the user's browser POST/200 screenshot. Search parameters remain in the URL; no request body was supplied in the demonstrated contract. The app's own API route remains GET. The original 403 was a response to the wrong upstream method, before product normalization, and did not establish that the corrected POST is denied. It was not a browser CORS failure.
+The catalog adapter uses GET https://api.s-kaupat.fi/ with the user-supplied RemoteFilteredProducts persisted GraphQL operation. The browser continues to call the same-origin /api/catalog/products route. This avoids depending on browser CORS permission: the observed upstream allows the S-kaupat website origin, not arbitrary app origins.
 
-The subsequent user retest confirmed that the **corrected backend POST also receives HTTP 403**, while the browser request succeeds. Live product access is still unresolved. The browser's Cloudflare clearance cookie is consistent with a browser-session/challenge restriction; that is an inference, not identification of the exact denial rule. Browser clearance is tied to its visitor/device ([Cloudflare documentation](https://developers.cloudflare.com/cloudflare-challenges/concepts/clearance/)); copying that cookie is not a reliable server integration.
+Set SKAUPAT_STORE_ID=513971200, or another valid S-kaupat store identifier. The previous KRUOKA_STORE_ID is no longer used. Optionally set SKAUPAT_QUERY_HASH if the provider replaces its public persisted operation. Its default comes from the successful request supplied by the user; it is not a credential. The adapter now includes the supplied public Origin/client headers after a controlled local comparison: without them CloudFront returned 403; with them the Node service returned 22 products. The observed client version is a config default; SKAUPAT_CLIENT_VERSION can override it if the provider changes its contract. No additional environment variable is needed for the current fix. Browser cookies and authentication headers are not needed for this tested request.
 
-The API now distinguishes it:
+The undocumented persisted query can expire or change. A GraphQL PERSISTED_QUERY_NOT_FOUND error becomes QUERY_UNAVAILABLE with reason PERSISTED_QUERY, even if the HTTP status is 200. Obtain a current supported public search operation before updating the hash; no automatic browser scraping, invented query fallback or authentication replay is used. Deployments remain dependent on provider/network access.
 
-```json
-{"error":{"code":"UPSTREAM_FORBIDDEN","reason":"HTTP_STATUS","upstreamStatus":403}}
-```
+Inspect Vercel Logs for sanitized S-kaupat search failed entries. Other diagnostics distinguish HTTP_STATUS, NETWORK (including ENOTFOUND), TIMEOUT, REDIRECT, CONTENT_TYPE, INVALID_JSON, ENVELOPE, STORE, PAGINATION, PRODUCTS and GRAPHQL. Provider response bodies, credentials and arbitrary error text are not returned or logged by the adapter.
 
-If the corrected POST is still refused, both UI languages explain that refusal. No fictional fallback data is supplied. Inspect **Vercel → Logs** for the sanitized `K-Ruoka search failed` entry. The response and log include only stable diagnostics, never the upstream body, credentials or application-logged search terms.
-
-| Diagnostic | Meaning/action |
-| --- | --- |
-| `HTTP_STATUS`, `upstreamStatus: 403` | K-Ruoka refused the backend request. Confirm a supported endpoint/access arrangement with the data provider. |
-| `NETWORK`, `networkCode: ENOTFOUND` | Server DNS lookup failed; investigate that runtime's network/DNS. |
-| `NETWORK` with a TLS code | Check the runtime's trusted CA configuration; retain certificate verification. |
-| `REDIRECT` | The endpoint redirected instead of returning the expected JSON. Confirm the current API endpoint. |
-| `CONTENT_TYPE`, `INVALID_JSON`, `ENVELOPE`, `PRODUCTS` | The received response does not satisfy the supported product contract. |
-| `TIMEOUT` | The upstream request exceeded its ten-second deadline. |
-
-For a direct local diagnostic:
+Run a direct local diagnostic, which loads your local .env:
 
 ```powershell
-npm run diagnose:kruoka
+npm run diagnose:skaupat
 ```
 
-Deploying to Vercel changes the requesting server/network, but does not grant K-Ruoka access. If the deployed request is also refused, live product search remains unavailable until the provider access/endpoint issue is resolved. No unverified API key, browser-cookie replay or scraping fallback was added.
+An optional `npm run diagnose:skaupat -- --compare` now compares the application request against variants omitting Origin, client identification, or the complete context. These four read-only probes are explicit diagnostics, not automatic production retries. Denials report finite responseType, responseEdge and denialKind classifications without printing response bodies.
+
+The supplied real response is the basis for mapping and fixture checks. The user confirmed successful live Node service access with the tested header set. Independent calls from the agent environment remain DNS-blocked (ENOTFOUND), and Vercel connectivity is not yet certified.
 
 ## Official references
 

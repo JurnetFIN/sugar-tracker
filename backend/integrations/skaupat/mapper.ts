@@ -56,7 +56,6 @@ export function mapSKaupatProduct(input: unknown, requestedStoreId: string, lang
       percentage: null, type: null, membership: "unknown", startDate: null, endDate: date(pricing.campaignPriceValidUntil),
     } : null,
     deposit, approximatePrice: pricing.isApproximatePrice === true || item.approxPrice === true,
-    priceComponent: null,
     // The sample's availability is null; no channel/stock contract has been established.
     availability: { online: null, store: null, description: null },
     storeId: returnedStoreId || requestedStoreId,
