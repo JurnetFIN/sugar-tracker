@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sugar_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your shell}
+      POSTGRES_DB: sugar_tracker
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sugar_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sugar_app -d sugar_tracker"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  sugar_pg:

@@ -1,0 +1,59 @@
+{
+  "name": "sugar-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0 <25"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build:ui && next build",
+    "build:ui": "vite build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "eslint app frontend backend themes tests scripts *.ts *.mts *.mjs",
+    "typecheck": "tsc --noEmit && node scripts/check-vue.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "test:unit": "node scripts/run-tests.mjs tests/unit",
+    "test:core": "node --experimental-transform-types --import ./scripts/register-typescript.mjs --test tests/native/core.test.mjs",
+    "test:integration": "node scripts/run-tests.mjs tests/integration",
+    "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:check": "tsx scripts/db-check.ts",
+    "diagnose:skaupat": "tsx scripts/diagnose-skaupat.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@primeuix/styled": "^0.7.4",
+    "@vercel/functions": "^3.11.3",
+    "next": "15.5.29",
+    "next-auth": "^4.24.11",
+    "pg": "^8.16.3",
+    "primevue": "^4.5.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "vue": "3.5.46",
+    "vue-i18n": "^11.4.16",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vue/compiler-sfc": "3.5.46",
+    "dotenv": "^17.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "15.5.29",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "8.4.0",
+    "vitest": "^4.0.0",
+    "vue-eslint-parser": "^9.4.3"
+  }
+}
