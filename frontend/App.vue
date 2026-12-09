@@ -24,14 +24,14 @@ const active = (href: string) => path === href || href === "/" && path === "/com
 watch(locale, language => {
   setLanguage(language as "fi" | "en");
   if (prime.config.locale) Object.assign(prime.config.locale, primeLocales[language as "fi" | "en"]);
-  document.title = `${t('app.name')} · ${t('app.purpose')}`;
+  document.title = `${t('app.name')}`;
 }, { immediate: true });
 onMounted(async () => { try { session.value = await loadSession(); } catch { authError.value = true; } finally { sessionLoading.value = false; } });
 async function authenticate(action: "signin/google" | "signout") { try { await authAction(action, action === "signout" ? "/" : personal ? path : "/dashboard"); } catch { authError.value = true; } }
 </script>
 <template>
   <a class="skip" href="#main">{{ t('app.skip') }}</a>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="/">{{ t('app.name') }}</a><span class="header-purpose">{{ t('app.purpose') }}</span><label class="language" for="language"><span>{{ t('app.language') }}</span><Select input-id="language" v-model="locale" :options="languages" option-label="label" option-value="value" :aria-label="t('app.language')" /></label><Button v-if="session" :label="t('auth.logout')" severity="secondary" size="small" @click="authenticate('signout')" /><Button v-else-if="!sessionLoading && props.oauthConfigured" :label="t('auth.login')" size="small" :disabled="!props.oauthConfigured" @click="authenticate('signin/google')" /><Button class="mobile-menu" :label="t('app.menu')" severity="secondary" size="small" @click="drawer = true" /></div>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="/">{{ t('app.name') }}</a><span class="header-purpose"></span><label class="language" for="language"><span>{{ t('app.language') }}</span><Select input-id="language" v-model="locale" :options="languages" option-label="label" option-value="value" :aria-label="t('app.language')" /></label><Button v-if="session" :label="t('auth.logout')" severity="secondary" size="small" @click="authenticate('signout')" /><Button v-else-if="!sessionLoading && props.oauthConfigured" :label="t('auth.login')" size="small" :disabled="!props.oauthConfigured" @click="authenticate('signin/google')" /><Button class="mobile-menu" :label="t('app.menu')" severity="secondary" size="small" @click="drawer = true" /></div>
     <nav class="nav desktop-nav" :aria-label="t('app.menu')"><a v-for="link in links" :key="link.href" :href="link.href" :aria-current="active(link.href) ? 'page' : undefined">{{ t(`nav.${link.key}`) }}</a></nav>
   </header>
   <Drawer v-model:visible="drawer" :header="t('app.menu')"><nav class="nav drawer-nav" :aria-label="t('app.menu')"><a v-for="link in links" :key="link.href" :href="link.href" :aria-current="active(link.href) ? 'page' : undefined">{{ t(`nav.${link.key}`) }}</a><a href="/privacy">{{ t('app.privacy') }}</a></nav></Drawer>
