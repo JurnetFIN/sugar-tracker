@@ -1,7 +1,6 @@
 import "dotenv/config";
 import { createDatabase } from "../backend/database/client";
 import { DiaryRepository } from "../backend/repositories/diary";
-import { localProducts } from "../backend/fixtures/diary-products";
 import { activityTypes } from "../backend/integrations/activities";
 export const demoUserId = "11111111-1111-4111-8111-111111111111";
 export async function seed(db: Awaited<ReturnType<typeof createDatabase>>) {
@@ -11,7 +10,6 @@ export async function seed(db: Awaited<ReturnType<typeof createDatabase>>) {
   if (!result.rows.length) return;
   const repository = new DiaryRepository(db, demoUserId);
   const today = new Date().toISOString().slice(0, 10);
-  await repository.createFood(localProducts[0], 150, today);
   await repository.saveActivity({ activityCode: activityTypes[0].code, minutes: 30, date: today, weightKg: null, intensity: null }, activityTypes[0]);
 }
 async function main() {

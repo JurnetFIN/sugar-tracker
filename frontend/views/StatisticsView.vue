@@ -6,7 +6,7 @@ import type { aggregate } from "../../backend/calculations/statistics";
 import type { DayStats } from "../../backend/models/types";
 import { useResource } from "../composables/useResource"; import { useFormat } from "../composables/useFormat";
 import { daysAgo, today } from "../lib/http";
-const props = defineProps<{ overview?: boolean }>(); const { t } = useI18n(); const { number, date } = useFormat();
+const props = defineProps<{ overview?: boolean }>(); const { t } = useI18n(); const { number, date, productName } = useFormat();
 const from = ref(daysAgo(props.overview ? 6 : 29)); const to = ref(today()); const grouping = ref("daily");
 type Metric = "sugar" | "foodEnergy" | "activityEnergy" | "activityMinutes";
 const metric = ref<Metric>("sugar"); const keys: Metric[] = ["sugar", "foodEnergy", "activityEnergy", "activityMinutes"];
@@ -36,7 +36,7 @@ const segments = computed(() => {
         <svg class="chart" viewBox="0 0 800 220" role="img" :aria-label="t('stats.chart')"><line class="chart-axis" x1="50" y1="180" x2="770" y2="180" /><text class="chart-text" x="0" y="35">{{ number(max) }}</text><text class="chart-text" x="0" y="180">{{ number(0) }}</text><polyline v-for="(segment, i) in segments" :key="i" class="chart-line" :points="segment" /><circle v-for="(point, i) in points.filter(p => p.value !== null)" :key="i" class="chart-point" :cx="point.x" :cy="point.y" r="3" /><text class="chart-text" x="50" y="210">{{ date(periods[0]?.date) }}</text><text class="chart-text" x="770" y="210" text-anchor="end">{{ date(periods.at(-1)?.date) }}</text></svg>
         <p v-if="grouping === 'weekly'" class="hint">{{ t('stats.weekNote') }}</p>
       </section>
-      <section class="panel stack"><h2>{{ t('stats.contributors') }}</h2><ol><li v-for="(product, i) in (resource.data.value?.topProducts || [])" :key="i">{{ product.name }} — {{ number(product.sugar, 'g') }} <small v-if="product.missing">({{ t('stats.missing') }}: {{ product.missing }})</small></li></ol><p class="hint">{{ t('stats.note') }}</p></section>
+      <section class="panel stack"><h2>{{ t('stats.contributors') }}</h2><ol><li v-for="(product, i) in (resource.data.value?.topProducts || [])" :key="i">{{ productName(product) }} - {{ number(product.sugar, 'g') }} <small v-if="product.missing">({{ t('stats.missing') }}: {{ product.missing }})</small></li></ol><p class="hint">{{ t('stats.note') }}</p></section>
       <details class="stack"><summary>{{ t('stats.exact') }}</summary><table class="records-table"><thead><tr><th>{{ t('common.date') }}</th><th v-for="key in keys" :key="key">{{ t(`stats.${key}`) }} ({{ units[key] }})</th><th>{{ t('stats.missing') }}</th></tr></thead><tbody><tr v-for="day in periods" :key="day.date"><th scope="row">{{ date(day.date) }}</th><td v-for="key in keys" :key="key" :data-label="`${t(`stats.${key}`)} (${units[key]})`">{{ number(day[key]) }}</td><td :data-label="t('stats.missing')">{{ number(missing(day)) }}</td></tr></tbody></table></details>
     </template>
   </div>

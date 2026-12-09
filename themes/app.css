@@ -51,6 +51,10 @@ input[type="date"] { background: var(--color-surface); color: var(--color-text);
 .records-table { width: 100%; border-collapse: collapse; background: var(--color-surface); }.records-table th, .records-table td { text-align: left; border-bottom: 1px solid var(--color-border); padding: var(--space-3); overflow-wrap: anywhere; }.records-table th { background: var(--color-soft); }
 .footer { max-width: 1440px; margin: auto; padding: var(--space-6); border-top: 1px solid var(--color-border); display: flex; gap: var(--space-4); flex-wrap: wrap; justify-content: space-between; color: var(--color-muted); font-size: .875rem; }
 .prose { max-width: 75ch; }.prose p { margin-top: var(--space-4); }.dialog-wide { width: min(64rem, calc(100vw - 2rem)); }
+.fineli-query { flex: 1; min-width: 0; }.fineli-query .p-inputtext { width: 100%; }
+.fineli-table table { table-layout: fixed; width: 100%; }.fineli-table th, .fineli-table td { overflow-wrap: anywhere; }
+.fineli-table .fineli-name { width: auto; }.fineli-table .fineli-nutrient { width: 24%; }.fineli-table .fineli-choice { width: 2.5rem; }
+.fineli-table .p-button { justify-self: start; }.fineli-table .stack { gap: var(--space-2); }
 @media (max-width: 1000px) { .header-purpose { display: none; }.header-inner .brand { margin-right: auto; }.filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }.two-columns { grid-template-columns: 1fr; }.results-header, .product-row { grid-template-columns: minmax(13rem, 2fr) 1fr 1fr 1fr; }.metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
   .header-inner, .main, .footer { padding: var(--space-4); }.header-inner { gap: var(--space-2); }.header-inner > .p-button { font-size: .875rem; }

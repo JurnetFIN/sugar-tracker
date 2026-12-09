@@ -1,7 +1,7 @@
-import { z, ZodError } from "zod";
+import { ZodError } from "zod";
 import type { Database } from "../database/client";
 import { DiaryRepository } from "../repositories/diary";
-import { localProvider, searchProducts } from "../integrations/products";
+import { nutritionProvider, FineliError, type ProductProvider } from "../integrations/products";
 import { activityTypes } from "../integrations/activities";
 import { aggregate } from "../calculations/statistics";
 import { activitySchema, dateSchema, deleteAccountSchema, foodCreateSchema, foodUpdateSchema, idSchema, preferencesSchema } from "../validation/schemas";
@@ -41,7 +41,7 @@ export function dateRange(url: URL) {
   if (length < 0 || length > 366) throw new ApiError(400, "DATE_RANGE", "Choose a range of at most 367 days, with start before end.");
   return { from, to };
 }
-export async function handleApi(request: Request, dependencies: { userId: string | null; database: () => Promise<Database> }) {
+export async function handleApi(request: Request, dependencies: { userId: string | null; database: () => Promise<Database>; products?: ProductProvider }) {
   try {
     if (!dependencies.userId) throw new ApiError(401, "UNAUTHENTICATED", "Sign in to continue.");
     const url = new URL(request.url);
@@ -51,10 +51,6 @@ export async function handleApi(request: Request, dependencies: { userId: string
     const method = request.method;
     if (!["GET", "POST", "PATCH", "DELETE"].includes(method)) throw new ApiError(405, "METHOD_NOT_ALLOWED", "Method not allowed.");
     if (method !== "GET") assertSameOrigin(request);
-    if (resource === "products" && !rawId && method === "GET") {
-      const query = z.string().max(100).parse(url.searchParams.get("q") || "");
-      return json({ data: await searchProducts(query) });
-    }
     if (resource === "activity-types" && !rawId && method === "GET") return json({ data: activityTypes });
     const repository = new DiaryRepository(await dependencies.database(), dependencies.userId);
     const id = rawId ? idSchema.parse(rawId) : undefined;
@@ -62,7 +58,7 @@ export async function handleApi(request: Request, dependencies: { userId: string
       if (method === "GET" && !id) { const { from, to } = dateRange(url); return json({ data: await repository.foods(from, to) }); }
       if (method === "POST" && !id) {
         const input = foodCreateSchema.parse(await readJson(request));
-        const product = await localProvider.get(input.productId);
+        const product = await (dependencies.products || nutritionProvider).get(input.productId, request.signal);
         if (!product) throw new ApiError(404, "PRODUCT_NOT_FOUND", "Choose a product from the current catalogue.");
         if (product.unit !== input.unit) throw new ApiError(400, "UNIT_MISMATCH", "Quantity unit must match the label basis.");
         return json({ data: await repository.createFood(product, input.quantity, input.date) }, 201);
@@ -107,6 +103,7 @@ export async function handleApi(request: Request, dependencies: { userId: string
     }
     throw new ApiError(404, "NOT_FOUND", "Resource or method not found.");
   } catch (error) {
+    if (error instanceof FineliError) return json({ error: { code: error.code, ...error.details } }, error.status);
     if (error instanceof ApiError) return json({ error: { code: error.code, message: error.message } }, error.status);
     if (error instanceof ZodError) return json({ error: { code: "VALIDATION", message: "Check the submitted fields.",
       fields: error.issues.map(issue => ({ field: issue.path.join("."), message: issue.message })) } }, 400);

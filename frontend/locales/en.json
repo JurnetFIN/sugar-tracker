@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "SugarTracker",
-    "purpose": "Product and price comparison",
+    "purpose": "Nutrition, diary and price comparison",
     "independent": "Independent product information search. Not a shop or a Kela service.",
     "language": "Language",
     "skip": "Skip to content",
@@ -11,8 +11,8 @@
     "english": "English"
   },
   "nav": {
-    "products": "Product search",
-    "compare": "Nutrition comparison",
+    "products": "Price comparison",
+    "compare": "Foods and nutrition",
     "dashboard": "Overview",
     "food": "Food diary",
     "activity": "Activity diary",
@@ -50,7 +50,7 @@
     "login": "Continue with Google",
     "logout": "Sign out",
     "required": "Sign in to use your personal diary.",
-    "unconfigured": "Sign-in is not configured. Product search is available without signing in.",
+    "unconfigured": "Sign-in is not configured. Food search and comparison are available without signing in.",
     "test": "Local test login",
     "secret": "Local test secret",
     "open": "Open test diary",
@@ -77,7 +77,12 @@
     "BODY_TOO_LARGE": "Check field values, units and dates.",
     "ACTIVITY_TYPE": "Check field values, units and dates.",
     "METHOD_NOT_ALLOWED": "The request failed. Please try again shortly.",
-    "QUERY_UNAVAILABLE": "The S-kaupat search API has changed. The product search integration needs updating."
+    "QUERY_UNAVAILABLE": "The S-kaupat search API has changed. The product search integration needs updating.",
+    "FINELI_UPSTREAM": "Retrieving Fineli data failed. Please retry.",
+    "FINELI_FORBIDDEN": "Fineli refused the server request. The operator can select the official local Fineli dataset.",
+    "FINELI_TIMEOUT": "The Fineli request timed out. Please retry.",
+    "FINELI_FORMAT": "The Fineli data structure or units do not match the supported contract. Data cannot be displayed reliably.",
+    "FINELI_RATE_LIMIT": "Fineli is limiting requests. Wait a moment and retry."
   },
   "catalog": {
     "title": "Product search",
@@ -191,7 +196,7 @@
   },
   "labels": {
     "title": "Nutrition comparison",
-    "description": "Compare labels and portions from the existing example catalogue.",
+    "description": "Compare Fineli food composition and portions.",
     "product": "Product {index}",
     "portion": "Portion {index} ({unit})",
     "per100": "Sugars per 100 {unit}",
@@ -232,10 +237,31 @@
   "privacy": {
     "title": "Privacy and data limitations",
     "purpose": "This application is for searching, viewing and comparing products and prices. It is not an online shop, commercial service, public authority service or healthcare service.",
-    "product": "Product searches are sent through the server to S-kaupat. The search term, language and store identifier are sent to the data provider. Product data is cached in server memory for up to one minute. Product search does not require signing in.",
+    "product": "Foods come from the official local Fineli dataset or the operator-selected Fineli API. In API mode, search terms are sent to Fineli. The separate S-kaupat price search sends its query, store and language to S-kaupat.",
     "personal": "The optional diary uses Google sign-in and the operator's PostgreSQL database. Weight is optional. The app contains no advertising or analytics tracking.",
     "local": "Language preference is saved in browser localStorage. Sign-in uses a session cookie. Product images are loaded from the provider's image service.",
-    "limits": "Completeness of the undocumented API, inclusion of price components and stock freshness cannot be guaranteed. Missing data is not estimated. The existing diary example catalogue is fictional.",
+    "limits": "Fineli describes representative foods, which may differ from a particular brand. Dataset version and retrieval time are distinct from nutrient update dates. Historical example records keep their saved values. Missing values are not estimated.",
     "delete": "Delete individual entries in the diary or your account and associated data in settings. Backup retention follows the operator's policy."
+  },
+  "fineli": {
+    "title": "Food search",
+    "description": "Search Fineli foods and compare nutrient values and portions.",
+    "query": "Food name",
+    "placeholder": "For example, apple",
+    "initial": "Enter at least two characters.",
+    "empty": "No foods found. Try another search term.",
+    "food": "Food",
+    "sugar100": "Sugars / 100 g",
+    "energy100": "Energy / 100 g",
+    "choose": "Select",
+    "selected": "Selected",
+    "truncated": "Showing the first {count} results. Refine the query to find other foods.",
+    "loadingFood": "Retrieving the selected food.",
+    "compareLimit": "Compare up to two foods. Remove a selection to choose another food.",
+    "source": "Finnish Institute for Health and Welfare (THL), Fineli",
+    "license": "CC BY 4.0",
+    "sourceRecord": "Source dataset",
+    "reference": "Composition values are per 100 grams. Select the matching food and preparation. The source version appears with results.",
+    "independent": "This is an independent application, not a service produced or endorsed by THL."
   }
 }

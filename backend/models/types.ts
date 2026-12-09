@@ -6,6 +6,9 @@ export interface Product {
   sugarPer100: number | null;
   energyPer100: number | null;
   source: string;
+  names?: { fi: string | null; en: string | null };
+  sourceUrl?: string | null;
+  fetchedAt?: string | null;
 }
 export interface FoodEntry {
   id: string; date: string; quantity: number; product: Product;

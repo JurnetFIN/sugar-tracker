@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
 const environment = {
+  FINELI_MODE: "dataset",
   DATABASE_MODE: "pglite", PGLITE_PATH: path.resolve(`.local/e2e-${Date.now()}`), E2E_AUTH: "true",
   E2E_SECRET: "local-test-only-never-deploy-0123456789", NEXTAUTH_SECRET: "local-session-only-never-deploy-0123456789",
   NEXTAUTH_URL: "http://127.0.0.1:3100",

@@ -1,4 +1,4 @@
-import type { ActivityEntry, DayStats, FoodEntry } from "../models/types";
+import type { ActivityEntry, DayStats, FoodEntry, Product } from "../models/types";
 import { activityEnergy, foodNutrition } from ".";
 // Null means there is no known value. A known subtotal plus a missing count is deliberately retained.
 function add(current: number | null, value: number | null): number | null {
@@ -17,7 +17,7 @@ export function aggregate(foods: FoodEntry[], activities: ActivityEntry[], from:
     days.set(key, { date: key, sugar: null, foodEnergy: null, activityEnergy: null, activityMinutes: 0,
       foodCount: 0, activityCount: 0, missingSugar: 0, missingFoodEnergy: 0, missingActivityEnergy: 0 });
   }
-  const products = new Map<string, { name: string; sugar: number | null; missing: number }>();
+  const products = new Map<string, { name: string; names?: Product["names"]; sugar: number | null; missing: number }>();
   for (const entry of foods) {
     const day = days.get(entry.date); if (!day) continue;
     const nutrition = foodNutrition(entry.product, entry.quantity, entry.product.unit);
@@ -25,7 +25,7 @@ export function aggregate(foods: FoodEntry[], activities: ActivityEntry[], from:
     if (nutrition.sugar === null) day.missingSugar++;
     if (nutrition.foodEnergy === null) day.missingFoodEnergy++;
     const key = `${entry.product.source}:${entry.product.id}`;
-    const p = products.get(key) ?? { name: entry.product.name, sugar: null, missing: 0 };
+    const p = products.get(key) ?? { name: entry.product.name, ...(entry.product.names ? { names: entry.product.names } : {}), sugar: null, missing: 0 };
     p.sugar = add(p.sugar, nutrition.sugar); if (nutrition.sugar === null) p.missing++;
     products.set(key, p);
   }

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "SugarTracker",
-    "purpose": "Tuotteiden ja hintojen vertailu",
+    "purpose": "Ravintoarvot, päiväkirja ja hintavertailu",
     "independent": "Itsenäinen tuotetietojen hakupalvelu. Ei verkkokauppa eikä Kelan palvelu.",
     "language": "Kieli",
     "skip": "Siirry sisältöön",
@@ -11,8 +11,8 @@
     "english": "English"
   },
   "nav": {
-    "products": "Tuotehaku",
-    "compare": "Ravintoarvojen vertailu",
+    "products": "Hintavertailu",
+    "compare": "Elintarvikkeet ja ravintoarvot",
     "dashboard": "Yhteenveto",
     "food": "Ruokapäiväkirja",
     "activity": "Liikuntapäiväkirja",
@@ -50,7 +50,7 @@
     "login": "Kirjaudu Googlella",
     "logout": "Kirjaudu ulos",
     "required": "Kirjaudu käyttääksesi omaa päiväkirjaasi.",
-    "unconfigured": "Kirjautumista ei ole määritetty. Tuotehakua voi käyttää ilman kirjautumista.",
+    "unconfigured": "Kirjautumista ei ole määritetty. Elintarvikehaku ja vertailu toimivat ilman kirjautumista.",
     "test": "Paikallinen testikirjautuminen",
     "secret": "Testikirjautumisen avain",
     "open": "Avaa testipäiväkirja",
@@ -77,7 +77,12 @@
     "BODY_TOO_LARGE": "Tarkista kenttien arvot, yksiköt ja päivämäärät.",
     "ACTIVITY_TYPE": "Tarkista kenttien arvot, yksiköt ja päivämäärät.",
     "METHOD_NOT_ALLOWED": "Pyyntö epäonnistui. Yritä hetken kuluttua uudelleen.",
-    "QUERY_UNAVAILABLE": "S-kauppojen hakurajapinta on muuttunut. Tuotehaku on päivitettävä."
+    "QUERY_UNAVAILABLE": "S-kauppojen hakurajapinta on muuttunut. Tuotehaku on päivitettävä.",
+    "FINELI_UPSTREAM": "Finelin tietojen haku epäonnistui. Yritä uudelleen.",
+    "FINELI_FORBIDDEN": "Finelin rajapinta esti palvelinpyynnön. Ylläpitäjä voi valita virallisen paikallisen Fineli-aineiston.",
+    "FINELI_TIMEOUT": "Finelin tietojen haku aikakatkaistiin. Yritä uudelleen.",
+    "FINELI_FORMAT": "Finelin tietojen rakenne tai yksiköt eivät vastaa tuettua muotoa. Tietoja ei voida näyttää luotettavasti.",
+    "FINELI_RATE_LIMIT": "Fineli rajoittaa hakupyyntöjä. Odota hetki ja yritä uudelleen."
   },
   "catalog": {
     "title": "Tuotehaku",
@@ -191,7 +196,7 @@
   },
   "labels": {
     "title": "Ravintoarvojen vertailu",
-    "description": "Vertaa aiemman esimerkkiluettelon pakkaustietoja ja annoksia.",
+    "description": "Vertaa Finelin elintarvikkeiden ravintoarvoja ja annoksia.",
     "product": "Tuote {index}",
     "portion": "Annos {index} ({unit})",
     "per100": "Sokeria / 100 {unit}",
@@ -232,10 +237,31 @@
   "privacy": {
     "title": "Tietosuoja ja tietojen rajat",
     "purpose": "Sovellus on tuotteiden ja hintojen hakemiseen, tarkasteluun ja vertailuun. Se ei ole verkkokauppa, kaupallinen palvelu, viranomaispalvelu eikä terveydenhuollon palvelu.",
-    "product": "Tuotehaut välitetään palvelimen kautta S-kauppoihin. Hakusana, kieli ja kaupan tunniste lähetetään tietojen tarjoajalle. Tuotetietoja säilytetään palvelimen muistivälimuistissa enintään minuutin ajan. Tuotehaku ei edellytä kirjautumista.",
+    "product": "Elintarvikkeet haetaan Finelin virallisesta paikallisesta aineistosta tai ylläpitäjän valitsemasta Fineli-rajapinnasta. API-tilassa hakusana lähetetään Fineliin. S-kauppojen hintahaku on erillinen ja lähettää hakusanan, kaupan ja kielen S-kauppoihin.",
     "personal": "Vapaaehtoinen päiväkirja liittyy Google-kirjautumiseen ja tallennetaan ylläpitäjän PostgreSQL-tietokantaan. Paino on vapaaehtoinen. Sovelluksessa ei ole mainos- tai analytiikkaseurantaa.",
     "local": "Kielivalinta tallennetaan selaimen localStorageen. Kirjautumiseen käytetään istuntoevästettä. Tuotekuvat ladataan tietojen toimittajan kuvapalvelusta.",
-    "limits": "Dokumentoimattoman rajapinnan täydellisyyttä, hintakomponenttien sisältymistä tai saatavuuden ajantasaisuutta ei voida taata. Tuntemattomia tietoja ei arvioida. Päiväkirjan vanha esimerkkiaineisto on kuvitteellista.",
+    "limits": "Finelin tiedot kuvaavat keskimääräisiä elintarvikkeita, eivät välttämättä tietyn merkin tuotetta. Aineistoversio ja noutoaika on erotettava tiedon päivitysajasta. Vanhat esimerkkimerkinnät säilyvät sellaisinaan. Puuttuvia arvoja ei arvioida.",
     "delete": "Yksittäisiä merkintöjä voi poistaa päiväkirjasta ja käyttäjän tietoineen asetuksista. Varmuuskopioiden säilytys määräytyy ylläpitäjän käytännön mukaan."
+  },
+  "fineli": {
+    "title": "Elintarvikehaku",
+    "description": "Hae Finelin elintarvikkeita ja vertaile ravintoarvoja sekä annoksia.",
+    "query": "Elintarvikkeen nimi",
+    "placeholder": "Esimerkiksi omena",
+    "initial": "Kirjoita vähintään kaksi merkkiä.",
+    "empty": "Elintarvikkeita ei löytynyt. Kokeile toista hakusanaa.",
+    "food": "Elintarvike",
+    "sugar100": "Sokerit / 100 g",
+    "energy100": "Energia / 100 g",
+    "choose": "Valitse",
+    "selected": "Valittu",
+    "truncated": "Näytetään ensimmäiset {count} tulosta. Tarkenna hakua löytääksesi muut elintarvikkeet.",
+    "loadingFood": "Haetaan valitun elintarvikkeen tiedot.",
+    "compareLimit": "Voit verrata kahta elintarviketta. Poista valinta vaihtaaksesi tuotteen.",
+    "source": "Terveyden ja hyvinvoinnin laitos (THL), Fineli",
+    "license": "CC BY 4.0",
+    "sourceRecord": "Lähdeaineisto",
+    "reference": "Koostumustiedot ovat 100 grammaa kohti. Valitse elintarviketta ja valmistustapaa vastaava tietue. Lähdeversio näytetään tulosten yhteydessä.",
+    "independent": "Sovellus on itsenäinen eikä THL:n tuottama tai suosittelema palvelu."
   }
 }

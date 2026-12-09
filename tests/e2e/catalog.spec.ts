@@ -11,7 +11,7 @@ test("language persistence, product browsing, comparison, pagination and error s
     if (query === "errorzz") return route.fulfill({ status: 502, json: { error: { code: "UPSTREAM" } } });
     return route.fulfill({ json: { data: { products: query === "emptyzz" ? [] : products, offset: Number(url.searchParams.get("offset")), limit: 24, hasMore: url.searchParams.get("offset") === "0", storeId: "513971200", fetchedAt: new Date().toISOString() } } });
   });
-  await page.goto("/"); await expect(page.getByRole("heading", { name: "Tuotehaku", exact: true })).toBeVisible(); expect(requests).toHaveLength(0);
+  await page.goto("/products"); await expect(page.getByRole("heading", { name: "Tuotehaku", exact: true })).toBeVisible(); expect(requests).toHaveLength(0);
   await page.getByLabel("Tuotteen nimi tai hakusana").fill("kola"); await expect(page.locator("article.product-row")).toHaveCount(2);
   await expect(page.locator("article.product-row").first()).toContainText("4,99");
   await expect(page.locator("article.product-row").first()).toContainText("0,80");

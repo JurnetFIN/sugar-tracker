@@ -3,14 +3,17 @@ import type { Database } from "../database/client";
 import type { ActivityEntry, FoodEntry, Preferences, Product } from "../models/types";
 import type { ActivityInput, FoodUpdate } from "../validation/schemas";
 type FoodRow = { id: string; date: string; quantity: number; product_id: string; product_name: string;
-  unit: "g" | "ml"; sugar_per_100: number | null; energy_per_100: number | null; source: string };
+  unit: "g" | "ml"; sugar_per_100: number | null; energy_per_100: number | null; source: string;
+  product_names: Product["names"] | null; source_url: string | null; source_fetched_at: Date | string | null };
 type ActivityRow = { id: string; date: string; activity_code: string; activity_name: string; met: number;
   minutes: number; weight_kg: number | null; intensity: string | null };
-const foodColumns = "id, consumed_on::text as date, quantity, product_id, product_name, unit, sugar_per_100, energy_per_100, source";
+const foodColumns = "id, consumed_on::text as date, quantity, product_id, product_name, unit, sugar_per_100, energy_per_100, source, product_names, source_url, source_fetched_at";
 const activityColumns = "id, performed_on::text as date, activity_code, activity_name, met, minutes, weight_kg, intensity";
 function food(row: FoodRow): FoodEntry {
   return { id: row.id, date: row.date, quantity: row.quantity, product: { id: row.product_id, name: row.product_name,
-    unit: row.unit, sugarPer100: row.sugar_per_100, energyPer100: row.energy_per_100, source: row.source } };
+    unit: row.unit, sugarPer100: row.sugar_per_100, energyPer100: row.energy_per_100, source: row.source,
+    ...(row.product_names ? { names: row.product_names } : {}), sourceUrl: row.source_url,
+    fetchedAt: row.source_fetched_at ? new Date(row.source_fetched_at).toISOString() : null } };
 }
 function activity(row: ActivityRow): ActivityEntry {
   return { id: row.id, date: row.date, activityCode: row.activity_code, name: row.activity_name,
@@ -25,9 +28,10 @@ export class DiaryRepository {
   }
   async createFood(product: Product, quantity: number, date: string) {
     const { rows } = await this.db.query<FoodRow>(`INSERT INTO food_entries
-      (id,user_id,consumed_on,quantity,product_id,product_name,unit,sugar_per_100,energy_per_100,source)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ${foodColumns}`,
-    [randomUUID(), this.userId, date, quantity, product.id, product.name, product.unit, product.sugarPer100, product.energyPer100, product.source]);
+      (id,user_id,consumed_on,quantity,product_id,product_name,unit,sugar_per_100,energy_per_100,source,product_names,source_url,source_fetched_at)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING ${foodColumns}`,
+    [randomUUID(), this.userId, date, quantity, product.id, product.name, product.unit, product.sugarPer100, product.energyPer100, product.source,
+      product.names ? JSON.stringify(product.names) : null, product.sourceUrl || null, product.fetchedAt || null]);
     return food(rows[0]);
   }
   async updateFood(id: string, input: FoodUpdate) {

@@ -5,7 +5,9 @@ import type { Database } from "../../backend/database/client";
 import { migrate } from "../../backend/database/migrate";
 import { handleApi } from "../../backend/services/api";
 import { createAdapter } from "../../backend/auth/adapter";
-import { localProducts } from "../../backend/fixtures/diary-products";
+import { localProducts } from "../fixtures/diary-products";
+import { fixtureProvider } from "../fixtures/product-provider";
+import { datasetProvider } from "../../backend/integrations/fineli/dataset";
 import { DiaryRepository } from "../../backend/repositories/diary";
 const owner = "11111111-1111-4111-8111-111111111111", other = "22222222-2222-4222-8222-222222222222";
 let db: Database;
@@ -13,7 +15,7 @@ const date = "2026-11-29";
 async function call(path: string, method = "GET", body?: unknown, userId: string | null = owner, origin = "http://localhost:3000") {
   return handleApi(new Request(`http://localhost:3000/api/${path}`, { method,
     headers: { Origin: origin, "Content-Type": "application/json" }, body: body === undefined ? undefined : JSON.stringify(body) }),
-  { userId, database: async () => db });
+  { userId, database: async () => db, products: fixtureProvider });
 }
 const foodBody = { productId: "demo-yogurt", quantity: 150, unit: "g", date };
 const activityBody = { activityCode: "01015", minutes: 30, date, weightKg: 70, intensity: null };
@@ -64,6 +66,20 @@ describe("PostgreSQL-backed API operations", () => {
       await call("foods", "POST", foodBody); localProducts[0].sugarPer100 = 99;
       const { data } = await (await call(`foods?from=${date}&to=${date}`)).json(); expect(data[0].product.sugarPer100).toBe(old);
     } finally { localProducts[0].sugarPer100 = old; }
+  });
+  it("creates a real Fineli snapshot with bilingual names, release and retrieval date", async () => {
+    const response = await handleApi(new Request("http://localhost:3000/api/foods", {
+      method: "POST", headers: { Origin: "http://localhost:3000", "Content-Type": "application/json" },
+      body: JSON.stringify({ ...foodBody, productId: "fineli:11060" }),
+    }), { userId: owner, database: async () => db, products: datasetProvider });
+    expect(response.status).toBe(201);
+    const { data } = await response.json();
+    expect(data.product.sugarPer100).toBe(8.21); expect(data.product.unit).toBe("g");
+    expect(data.product.names.en).toContain("APPLE"); expect(data.product.source).toContain("Release 20.0");
+    expect(data.product.sourceUrl).toContain("fineli.fi"); expect(data.product.fetchedAt).toMatch(/^2026-/);
+    expect((await (await call(`statistics?from=${date}&to=${date}`)).json()).data.topProducts[0].names.en).toContain("APPLE");
+    const changed = await (await call(`foods/${data.id}`, "PATCH", { quantity: 200, date })).json();
+    expect(changed.data.product).toEqual(data.product); expect(changed.data.quantity).toBe(200);
   });
   it("creates, edits and deletes activities", async () => {
     const result = await call("activities", "POST", activityBody); expect(result.status).toBe(201);

@@ -1,4 +1,4 @@
-import type { Product } from "../models/types";
+import type { Product } from "../../backend/models/types";
 // Fictional teaching examples, never nutritional claims about actual products.
 export const localProducts: Product[] = [
   { id: "demo-yogurt", name: "Example berry yogurt / marjajogurtti", unit: "g", sugarPer100: 11, energyPer100: 95, source: "Fictional local example" },

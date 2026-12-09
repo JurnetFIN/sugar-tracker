@@ -22,6 +22,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:check": "tsx scripts/db-check.ts",
     "diagnose:skaupat": "tsx scripts/diagnose-skaupat.ts",
+    "diagnose:fineli": "tsx scripts/diagnose-fineli.ts",
+    "import:fineli": "python scripts/import_fineli.py",
     "db:seed": "tsx scripts/seed.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },

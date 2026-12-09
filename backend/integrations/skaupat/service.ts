@@ -1,7 +1,7 @@
 import type { CatalogLanguage, CatalogPage } from "../../models/catalog";
 import { skaupatConfig as config } from "./config";
 import { mapSKaupatProduct, record } from "./mapper";
-import { inspectDenial, type DenialDiagnostics } from "./diagnostics";
+import { inspectDenial, type DenialDiagnostics } from "../http-diagnostics";
 
 export interface CatalogFailureDetails extends Partial<DenialDiagnostics> {
   reason: "NETWORK" | "HTTP_STATUS" | "REDIRECT" | "CONTENT_TYPE" | "INVALID_JSON" | "ENVELOPE" | "PRODUCTS" | "TIMEOUT" | "GRAPHQL" | "PERSISTED_QUERY" | "STORE" | "PAGINATION";

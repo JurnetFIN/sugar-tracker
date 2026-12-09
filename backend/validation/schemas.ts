@@ -19,9 +19,11 @@ export const preferencesSchema = z.object({ weightKg: weightSchema }).strict();
 export const deleteAccountSchema = z.object({ confirmation: z.literal("DELETE") }).strict();
 export const idSchema = z.uuid();
 export const productSchema = z.object({
-  id: z.string().min(1).max(100), name: z.string().min(1).max(200), unit: unitSchema,
+  id: z.string().min(1).max(100), name: z.string().min(1).max(500), unit: unitSchema,
   sugarPer100: z.number().finite().min(0).max(1000).nullable(),
   energyPer100: z.number().finite().min(0).max(10000).nullable(), source: z.string().min(1).max(200),
+  names: z.object({ fi: z.string().max(500).nullable(), en: z.string().max(500).nullable() }).optional(),
+  sourceUrl: z.url().nullable().optional(), fetchedAt: z.iso.datetime().nullable().optional(),
 }).strict().refine(p => p.unit !== "g" || p.sugarPer100 === null || p.sugarPer100 <= 100,
   "Sugar cannot exceed 100 g per 100 g");
 export type FoodCreate = z.infer<typeof foodCreateSchema>;
